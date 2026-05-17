@@ -1,0 +1,23 @@
+{
+  "name": "vendor-link-shortener",
+  "version": "1.0.0",
+  "description": "Vendor-branded URL shortener with API, iframe embed, admin dashboard, SQLite persistence, and Redis redirect cache.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "url-shortener",
+    "express",
+    "sqlite",
+    "redis",
+    "vendor-links"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "redis": "^4.7.0",
+    "sqlite3": "^5.1.7"
+  }
+}

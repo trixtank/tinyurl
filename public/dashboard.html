@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard | Vendor Link Shortener</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">VL</span>
+        <span>Vendor Link Shortener</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a href="/">Generator</a>
+        <a href="/embed.html">Embed</a>
+      </nav>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="section-heading dashboard-heading">
+        <div>
+          <p class="eyebrow">Admin dashboard</p>
+          <h1>Links and hit counts</h1>
+        </div>
+        <button id="refresh-button" class="button secondary" type="button">Refresh</button>
+      </section>
+
+      <section class="table-shell">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Short URL</th>
+                <th>Original URL</th>
+                <th>Title</th>
+                <th>Created By</th>
+                <th>Vendor Name</th>
+                <th>Clicks</th>
+                <th>Created At</th>
+                <th>Last Clicked At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="links-table-body">
+              <tr>
+                <td colspan="9" class="empty-cell">Loading links...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <p id="dashboard-message" class="message" role="status"></p>
+    </main>
+
+    <script src="/dashboard.js"></script>
+  </body>
+</html>

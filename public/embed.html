@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Embedded Short Link Generator</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="embed-body">
+    <main class="embed-shell">
+      <form id="embed-form" class="embed-form">
+        <div class="embed-heading">
+          <div>
+            <p class="eyebrow">Embedded generator</p>
+            <h1>Generate Short Link</h1>
+          </div>
+          <button class="button primary compact" type="submit">Generate</button>
+        </div>
+
+        <label>
+          Original URL
+          <input
+            id="embed-originalUrl"
+            name="originalUrl"
+            type="url"
+            placeholder="https://vendorcompany.com/orders/12345/details"
+            required
+          >
+        </label>
+
+        <div class="form-grid embed-grid">
+          <label>
+            Title
+            <input id="embed-title" name="title" type="text" placeholder="Order 12345">
+          </label>
+          <label>
+            Created By
+            <input id="embed-createdBy" name="createdBy" type="email" placeholder="user@vendorcompany.com">
+          </label>
+          <label>
+            Vendor Name
+            <input id="embed-vendorName" name="vendorName" type="text" placeholder="Vendor Company">
+          </label>
+        </div>
+
+        <p id="embed-message" class="message" role="status"></p>
+      </form>
+
+      <section id="embed-result" class="embed-result hidden" aria-live="polite">
+        <a id="embed-short-url" href="#" target="_blank" rel="noreferrer"></a>
+        <button id="embed-copy-button" class="button secondary compact" type="button">Copy</button>
+      </section>
+    </main>
+
+    <script src="/embed.js"></script>
+  </body>
+</html>

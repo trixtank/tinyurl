@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vendor Link Shortener</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">VL</span>
+        <span>Vendor Link Shortener</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/embed.html">Embed</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Vendor-branded short links</p>
+          <h1>Generate short links for vendor application URLs.</h1>
+          <p>
+            A separate shortener service stores the URL mapping, returns a branded link,
+            tracks hits, and sends browsers to the original vendor URL with an HTTP 302 redirect.
+          </p>
+        </div>
+        <form id="shorten-form" class="panel form-panel">
+          <label>
+            Original URL
+            <input
+              id="originalUrl"
+              name="originalUrl"
+              type="url"
+              placeholder="https://vendorcompany.com/orders/12345/details"
+              required
+            >
+          </label>
+
+          <div class="form-grid">
+            <label>
+              Title
+              <input id="title" name="title" type="text" placeholder="Order 12345">
+            </label>
+            <label>
+              Created By
+              <input id="createdBy" name="createdBy" type="email" placeholder="user@vendorcompany.com">
+            </label>
+          </div>
+
+          <label>
+            Vendor Name
+            <input id="vendorName" name="vendorName" type="text" placeholder="Vendor Company">
+          </label>
+
+          <button class="button primary full-width" type="submit">Generate Short Link</button>
+          <p id="form-message" class="message" role="status"></p>
+        </form>
+      </section>
+
+      <section id="result" class="result-panel hidden" aria-live="polite">
+        <div>
+          <p class="eyebrow">Generated short URL</p>
+          <a id="short-url" class="short-url" href="#" target="_blank" rel="noreferrer"></a>
+        </div>
+        <button id="copy-button" class="button secondary" type="button">Copy</button>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Redirect architecture</p>
+          <h2>Separate app, simple responsibility.</h2>
+        </div>
+
+        <div class="flow-grid" aria-label="Short link creation and redirect flow">
+          <div class="flow-row">
+            <span>Vendor App</span>
+            <span>URL Shortener API</span>
+            <span>Database</span>
+            <span>Short URL</span>
+          </div>
+          <div class="flow-row alternate">
+            <span>User Browser</span>
+            <span>Short URL</span>
+            <span>URL Shortener App</span>
+            <span>302 Redirect</span>
+            <span>Original Vendor App</span>
+          </div>
+        </div>
+
+        <div class="explain-grid">
+          <article>
+            <h3>API integration</h3>
+            <p>The vendor app calls <code>POST /api/shorten</code> and receives a short URL such as <code>http://localhost:3000/aB91xZ</code>.</p>
+          </article>
+          <article>
+            <h3>Redirect only</h3>
+            <p>The shortener does not proxy vendor pages. It looks up the code, increments hits, and returns <code>302 Location</code>.</p>
+          </article>
+          <article>
+            <h3>Redis cache</h3>
+            <p>Recent redirect lookups are cached in Redis so hot links do not need to read URL destination data from SQLite each time.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
